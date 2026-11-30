@@ -18,8 +18,10 @@ page) and the completed `notebook-student.ipynb` with outputs kept.
 | Q5 Permutation test (bonus, 5 pts) | **TODO** (cells `69fa9642`, `e3d08f68`) | **TODO** |
 | Executive summary, conclusion, names on title page | n/a | **TODO** |
 
-A reviewer pass on Q1-Q4 was running at hand-over. Check the commit log for its fixes. One open point: the
-result tables in Q4 show 4 decimals, but the sheet says "up to two decimal digits". Decide whether to round them.
+An independent review of Q1-Q4 was done on 30.11. Its fixes are applied in both the notebook and the report:
+everything rounded to 2 decimals in the report, every figure and table referenced in the text, the calibration
+paragraph corrected, causal wording softened, and the missing (i)/(ii) labels added. The notebook still prints
+4 decimals in some tables, which is fine there. **Keep the report at 2 decimals.**
 
 ## The report
 
