@@ -1,0 +1,15 @@
+# environment / caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# generated previews (re-create with tools/render_png.py)
+figures_png/
+
+# duplicates of the course archive and local backups
+*.zip
+zipped-to-avoid-problems/
+notebook-student.backup.ipynb
+
+# personal Claude Code settings
+.claude/settings.local.json
