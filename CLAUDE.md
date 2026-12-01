@@ -7,7 +7,7 @@ the grading rules and the reporting rules.
 **Deadline: 02.12.2026, 23:59 CET.** Deliverables: a PDF report (max. 20 pages, all group members on the title
 page) and the completed `notebook-student.ipynb` with outputs kept.
 
-## Status (handed over on 30.11.2026)
+## Status (updated on 01.12.2026)
 
 | Part | Notebook | Report |
 |---|---|---|
@@ -15,8 +15,18 @@ page) and the completed `notebook-student.ipynb` with outputs kept.
 | Q2 Clustering | done + hotspot map extra | done (Figs 6-9, Table 4) |
 | Q3 Correlation | done + lucrative-streets extra + street map extra | done (Figs 10-15, Tables 5-6) |
 | Q4 Prediction | done + risk-map / ranking extra | done (Figs 16-21, Tables 7-10) |
-| Q5 Permutation test (bonus, 5 pts) | **TODO** (cells `69fa9642`, `e3d08f68`) | **TODO** |
-| Executive summary, conclusion, names on title page | n/a | **TODO** |
+| Q5 Permutation test (bonus, 5 pts) | done + per-lag extra | drafted, **not yet pasted into the Doc** |
+| Executive summary, conclusion | n/a | drafted, **not yet pasted into the Doc** |
+| Names + matriculation numbers on title page | n/a | 2 of 3 known, **third member still missing** |
+
+**The report Doc could not be opened from Saketh's account on 01.12.2026** ("not shared with you"). The owner
+has to share https://claude.ai/artifact/RrzYwwkzszwWNqjuXB9ubd before the remaining text can be written into it.
+Until then the finished text lives in `report-q5-and-summary.md` in the project root: the title page,
+executive summary, the whole Question 5 section (5(a), the per-lag extra, 5(b)) and the conclusion, in the
+report's conventions, ready to paste. It also names which PNG belongs to Figure 22 and Figure 23.
+
+Group members so far: Ethin Seerla (489919) and Saketh Reddy Kokkonda (489115). It is a **three-person group**,
+so the third name and matriculation number still have to be added to the title page.
 
 An independent review of Q1-Q4 was done on 30.11. Its fixes are applied in both the notebook and the report:
 everything rounded to 2 decimals in the report, every figure and table referenced in the text, the calibration
@@ -58,13 +68,22 @@ Report conventions (keep them consistent):
   regions get a trap (weekday), not *which*. Odds ratios: weekend 0.44, logit_freq +1 SD 1.43, **a trap 1-3 days
   ago raises the odds slightly (1.18-1.24) at region level**. In the ablation, group C improves log-loss most
   (0.5938) and group B improves day AUC most (0.7179, within noise of about 0.014).
-- Q5 hint for 5(b): at region level the city keeps working an area for a few days (Q4 odds ratios > 1), while
-  Q5 tests whether the *same street* is avoided on the following days. These are compatible if the city moves
-  between nearby streets within a region. Relate the two explicitly.
+- Q5: **H0 is rejected.** Test statistic = mean shared streets over the 3592 pairs of measured days 1-7 days
+  apart. Observed 0.3563 vs. null mean 0.3845 (sd 0.0071); not one of the 5000 stratified permutations
+  (47 strata = month x weekend/working day, SEED 0) got that low, so p = 0.0002 = 1/5001 and z = -3.96.
+  Effect size observed / null mean = 0.93, i.e. **7.31 % fewer shared streets than chance allows** - significant
+  but small. Per lag (the extra): 0.74x at lag 1, 0.87x at 2, 0.84x at 3, then back inside the null range from
+  lag 4 on. Speed trick used in the code: `shared = A @ A.T` once, then every permutation is just
+  `shared[p[a], p[b]].mean()`.
+- Q5(b): at region level the city keeps working an area for a few days (Q4 odds ratios 1.18-1.24 for 1-3 days
+  ago), while at street level the *same street* is avoided in exactly those 1-3 days. Compatible: the city moves
+  between nearby streets inside one region, which is also why Q4's day AUC never beat the recency baseline.
 
 ## Running the notebook
 
 - Use `uv` (installed with pip): `python -m uv sync`, then `python -m uv run --with jupyter jupyter lab`.
+  On macOS `uv` is usually a standalone binary, so `python -m uv` fails there - drop the `python -m ` prefix
+  in every command below, including the ones inside `tools/run.sh`.
   The environment needs Python 3.13 and pandas 3. `uv` downloads both.
 - Windows: if numpy fails with "An Application Control policy has blocked this file", Smart App Control is
   blocking unsigned DLLs. Either turn it off (this cannot be undone without a Windows reset) or use the RWTH
@@ -94,8 +113,10 @@ Report conventions (keep them consistent):
 
 ## Before submission
 
-- Fill the names and matriculation numbers on the report's title page.
-- Write the executive summary and conclusion.
+- Fill in the third group member on the report's title page (the other two are in `report-q5-and-summary.md`).
+- Paste the executive summary, Question 5 and the conclusion from `report-q5-and-summary.md` into the Doc and
+  upload `figures_png/fig-5a-null.png` (Figure 22) and `figures_png/fig-5-extra-lags.png` (Figure 23).
+- Delete `report-q5-and-summary.md` once its text is in the Doc; it is a staging file, not a deliverable.
 - Export the Claude Doc as a PDF (check it is at most 20 pages and every figure is readable).
 - Restart and run the whole notebook once more. Keep the outputs.
 - Submit only the notebook and the PDF. Do not re-upload the data. Remove `notebook-student.backup.ipynb` if it
