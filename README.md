@@ -8,7 +8,6 @@ Our group's work on the IDS assignment. **Due 02.12.2026, 23:59 CET.**
 - `helpers.py`, `data/`: given by the course (don't edit)
 - `figures/`: all figures produced by the notebook (SVG + PDF)
 - `tools/`: small scripts to edit, run and preview the notebook from the command line
-- `report-q5-and-summary.md`: report text waiting to be pasted into the Doc (delete it afterwards)
 - `CLAUDE.md`: full hand-over notes. Status, key results, conventions and the to-do list are all in there.
   Claude Code reads this file automatically.
 
@@ -23,9 +22,6 @@ python -m uv run --with jupyter jupyter lab
 ```
 
 ## Still to do
-1. Share the report Doc with the whole group - it could not be opened from Saketh's account
-2. Paste the text of `report-q5-and-summary.md` (executive summary, Question 5, conclusion) into the Doc and
-   upload `figures_png/fig-5a-null.png` as Figure 22 and `figures_png/fig-5-extra-lags.png` as Figure 23
-3. Add the **third group member's** name and matriculation number to the title page (Ethin Seerla 489919 and
-   Saketh Reddy Kokkonda 489115 are already in `report-q5-and-summary.md`), then export the report to PDF and
-   submit it together with the notebook
+1. Add the **third group member's** name and matriculation number to the report's title page
+2. Export the report Doc to PDF (A4) and check it is at most 20 pages
+3. Submit the PDF together with `notebook-student.ipynb` (outputs kept)

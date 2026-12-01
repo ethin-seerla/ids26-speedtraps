@@ -15,15 +15,15 @@ page) and the completed `notebook-student.ipynb` with outputs kept.
 | Q2 Clustering | done + hotspot map extra | done (Figs 6-9, Table 4) |
 | Q3 Correlation | done + lucrative-streets extra + street map extra | done (Figs 10-15, Tables 5-6) |
 | Q4 Prediction | done + risk-map / ranking extra | done (Figs 16-21, Tables 7-10) |
-| Q5 Permutation test (bonus, 5 pts) | done + per-lag extra | drafted, **not yet pasted into the Doc** |
-| Executive summary, conclusion | n/a | drafted, **not yet pasted into the Doc** |
-| Names + matriculation numbers on title page | n/a | 2 of 3 known, **third member still missing** |
+| Q5 Permutation test (bonus, 5 pts) | done + per-lag extra | done (Figs 22-23, Table 11) |
+| Executive summary, conclusion | n/a | done |
+| Names + matriculation numbers on title page | n/a | 2 of 3 filled, **third member still missing** |
 
-**The report Doc could not be opened from Saketh's account on 01.12.2026** ("not shared with you"). The owner
-has to share https://claude.ai/artifact/RrzYwwkzszwWNqjuXB9ubd before the remaining text can be written into it.
-Until then the finished text lives in `report-q5-and-summary.md` in the project root: the title page,
-executive summary, the whole Question 5 section (5(a), the per-lag extra, 5(b)) and the conclusion, in the
-report's conventions, ready to paste. It also names which PNG belongs to Figure 22 and Figure 23.
+On 01.12.2026 the staged text from `report-q5-and-summary.md` was edited and pasted into the Doc. That meant
+two decimals throughout (p-values given as "< 0.01"), "six seasons" instead of "five", and softened claims. The
+staging file was then deleted. **Open before submission:** the third member's name, and a check that the
+exported PDF stays within 20 pages (23 figures; if it is too long, cut extras first: Figure 5 seasons, Figure 13
+forest plot, which duplicates Table 5, and Figure 9 hotspots).
 
 Group members so far: Ethin Seerla (489919) and Saketh Reddy Kokkonda (489115). It is a **three-person group**,
 so the third name and matriculation number still have to be added to the title page.
